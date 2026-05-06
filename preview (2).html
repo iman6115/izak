@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <title>DisiplinKu - Timer Belajar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f6f8;
+      margin-top: 50px;
+    }
+    h1 {
+      color: #333;
+    }
+    #timer {
+      font-size: 60px;
+      margin: 20px 0;
+      color: #2c3e50;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .start { background: #27ae60; color: white; }
+    .stop { background: #e74c3c; color: white; }
+    .reset { background: #3498db; color: white; }
+    #total {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📚 Masa Pembelajaran</h1>
+
+  <div id="timer">25:00</div>
+
+  <button class="start" onclick="startTimer()">Mula</button>
+  <button class="stop" onclick="stopTimer()">Berhenti</button>
+  <button class="reset" onclick="resetTimer()">Reset</button>
+
+  <div id="total">Jumlah Masa Belajar: 0 minit</div>
+
+  <script>
+    let time = 1500; // 25 minit
+    let timer;
+    let totalStudy = 0;
+
+    function updateDisplay() {
+      let minutes = Math.floor(time / 60);
+      let seconds = time % 60;
+      document.getElementById("timer").innerText =
+        `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+    }
+
+    function startTimer() {
+      if (!timer) {
+        timer = setInterval(() => {
+          if (time > 0) {
+            time--;
+            updateDisplay();
+          } else {
+            clearInterval(timer);
+            timer = null;
+            totalStudy += 25;
+            document.getElementById("total").innerText =
+              "Jumlah Masa Belajar: " + totalStudy + " minit";
+            alert("Masa tamat! Rehat 5 minit 😊");
+          }
+        }, 1000);
+      }
+    }
+
+    function stopTimer() {
+      clearInterval(timer);
+      timer = null;
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timer = null;
+      time = 1500;
+      updateDisplay();
+    }
+
+    updateDisplay();
+  </script>
+
+</body>
+</html>
